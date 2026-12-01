@@ -49,7 +49,7 @@ function fill(n) {
   film.children[at]?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
 }
 
-async function open(items, n, from) {
+export async function open(items, n, from) {
   set = items;
   film.replaceChildren(...(items.length > 1 ? items.map((item, k) => {
     const b = document.createElement('button');

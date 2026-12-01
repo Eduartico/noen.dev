@@ -1,6 +1,7 @@
 import { locations, vehicles } from './data.js';
 import { onKit, summary, link, picture, poster } from './builder.js';
 import { say } from './toast.js';
+import { open as openBox } from './gallery.js';
 
 const $ = (s) => document.querySelector(s);
 const KEY = 'noen-brief';
@@ -21,6 +22,14 @@ export function setupAsk() {
   }
   const rides = [...form.querySelectorAll('[name=ride]')];
 
+  // reference sheets: tick the ones to add, the corner button shows them full size (all four, to flip through)
+  const sheetOpts = [...form.querySelectorAll('.sheet-opt')];
+  const sheetSet = sheetOpts.map((el) => ({ id: el.dataset.id, title: el.dataset.title }));
+  sheetOpts.forEach((el, k) => {
+    el.querySelector('.sheet-zoom').addEventListener('click', () => openBox(sheetSet, k, el.querySelector('img')));
+  });
+  const sheets = () => [...form.querySelectorAll('[name=sheet]:checked')].map((i) => i.value);
+
   const offer = () => f.offer.value;
   const rows = () => {
     const k = summary();
@@ -33,6 +42,8 @@ export function setupAsk() {
       const v = rides.filter((r) => r.checked).map((r) => r.value);
       if (v.length) out.push(['Vehicles', v.join(', ')]);
     }
+    const s = sheets();
+    if (s.length) out.push([s.length > 1 ? 'Reference sheets' : 'Reference sheet', s.join(', ')]);
     return out;
   };
 
