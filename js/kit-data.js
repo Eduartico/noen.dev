@@ -44,6 +44,8 @@ export const boxes = {
   a_lampr_barc: [365, 223, 170, 24],
   a_flaps: [358, 234, 183, 127],
   a_fin: [365, 123, 170, 62],
+  a_gcap: [333, 146, 234, 164],
+  a_gcap_barc: [333, 146, 234, 164],
   a_fin_shellp: [362, 130, 176, 60],
   a_fin_para: [361, 145, 177, 61],
   a_range_barc: [368, 118, 164, 129],
@@ -55,6 +57,7 @@ export const boxes = {
   s_arc: [247, 306, 405, 95],
   s_clip: [243, 325, 414, 102],
   s_aerial: [197, 202, 505, 179],
+  s_gunner: [240, 321, 419, 139],
   c_arc: [351, 349, 197, 149],
   c_strap: [347, 347, 205, 198],
   c_band: [301, 320, 298, 184],
@@ -65,6 +68,7 @@ export const boxes = {
   c_pouch_arc: [335, 354, 230, 88],
   c_pouchr_arc: [335, 354, 230, 88],
   c_tubes: [295, 307, 310, 148],
+  c_gunner: [347, 350, 206, 103],
   b_pack: [181, 308, 538, 258],
   b_arc: [246, 290, 407, 250],
   b_jet: [268, 258, 364, 321],
@@ -138,6 +142,8 @@ export const ver = {
   a_lampr_barc: 'b26198',
   a_flaps: '24e549',
   a_fin: '1ee8e2',
+  a_gcap: '35a231',
+  a_gcap_barc: '144e51',
   a_fin_shellp: 'b62aeb',
   a_fin_para: '8edc14',
   a_range_barc: 'be9434',
@@ -149,6 +155,7 @@ export const ver = {
   s_arc: '1ebbc5',
   s_clip: '13ab83',
   s_aerial: '72cd42',
+  s_gunner: 'bd15a2',
   c_arc: '3873aa',
   c_strap: '2656be',
   c_band: '875fb1',
@@ -159,6 +166,7 @@ export const ver = {
   c_pouch_arc: '59001d',
   c_pouchr_arc: 'a40cf7',
   c_tubes: '754f68',
+  c_gunner: '40afbb',
   b_pack: '6f89cc',
   b_arc: 'd7194e',
   b_jet: '0a2fdb',
@@ -190,4 +198,4 @@ export const ver = {
 // higher = worn over pieces that lie almost on the same surface
 export const layers = { s_paul: 2, s_arc: 2, c_strap: 3, c_band: 1, c_band_arc: 1, c_ranger: 1, c_pouchr: 1, c_pouch: 1, c_pouch_arc: 1, c_pouchr_arc: 1, w_kamahol: 1, w_hol: 1, w_arcgear: 1, w_leg: 1 };
 // pieces with 12 bit depth
-export const fine = new Set(['body', 'h_p2', 'h_p1', 'h_barc', 'h_arf', 'h_pilot', 'h_para', 'h_eng', 'h_spec', 'a_range', 'a_ant', 'a_sun', 'a_macro', 'a_bacara', 'a_pad', 'a_torch', 'a_lampl', 'a_lampr', 'a_fin', 'a_range_barc', 'a_bacara_barc', 's_paul', 's_arc', 's_clip', 's_aerial', 'b_pack', 'b_arc', 'b_jet', 'b_inc', 'b_snow', 'b_coms', 'w_kama', 'w_kamahol', 'w_hol', 'w_arcgear', 'w_leg', 'r_arc', 'l_arc', 'l_feet', 'w_knife', 'g_dc15s', 'g_dc15a', 'g_dc15le', 'g_dc15x', 'g_dc17', 'g_dc17m', 'g_dc19', 'g_westar', 'g_dp23', 'g_fire', 'g_rps6', 'g_z6', 'c_arc', 'c_strap', 'c_band', 'c_ranger', 'c_pouch', 'h_p2_nofin', 'h_barc_nofin', 'a_fin_barc', 'a_fin_shell', 'a_fin_shellb', 'c_tubes', 'a_range_arf', 'a_range_para', 'a_ant_para', 'a_ant_barc', 'a_sun_para', 'a_sun_barc', 'a_macro_para', 'a_macro_barc', 'a_bacara_para', 'a_pad_para', 'a_pad_barc', 'a_torch_arf', 'a_torch_para', 'a_torch_barc', 'a_lampl_arf', 'a_lampl_para', 'a_lampl_barc', 'a_lampr_arf', 'a_lampr_para', 'a_lampr_barc', 'a_fin_shellp', 'a_fin_para', 'c_band_arc', 'c_pouchr', 'c_pouch_arc', 'c_pouchr_arc', 'body_z6', 'a_flaps']);
+export const fine = new Set(['body', 'h_p2', 'h_p1', 'h_barc', 'h_arf', 'h_pilot', 'h_para', 'h_eng', 'h_spec', 'a_range', 'a_ant', 'a_sun', 'a_macro', 'a_bacara', 'a_pad', 'a_torch', 'a_lampl', 'a_lampr', 'a_fin', 'a_range_barc', 'a_bacara_barc', 's_paul', 's_arc', 's_clip', 's_aerial', 'b_pack', 'b_arc', 'b_jet', 'b_inc', 'b_snow', 'b_coms', 'w_kama', 'w_kamahol', 'w_hol', 'w_arcgear', 'w_leg', 'r_arc', 'l_arc', 'l_feet', 'w_knife', 'g_dc15s', 'g_dc15a', 'g_dc15le', 'g_dc15x', 'g_dc17', 'g_dc17m', 'g_dc19', 'g_westar', 'g_dp23', 'g_fire', 'g_rps6', 'g_z6', 'c_arc', 'c_strap', 'c_band', 'c_ranger', 'c_pouch', 'h_p2_nofin', 'h_barc_nofin', 'a_fin_barc', 'a_fin_shell', 'a_fin_shellb', 'c_tubes', 'a_range_arf', 'a_range_para', 'a_ant_para', 'a_ant_barc', 'a_sun_para', 'a_sun_barc', 'a_macro_para', 'a_macro_barc', 'a_bacara_para', 'a_pad_para', 'a_pad_barc', 'a_torch_arf', 'a_torch_para', 'a_torch_barc', 'a_lampl_arf', 'a_lampl_para', 'a_lampl_barc', 'a_lampr_arf', 'a_lampr_para', 'a_lampr_barc', 'a_fin_shellp', 'a_fin_para', 'c_band_arc', 'c_pouchr', 'c_pouch_arc', 'c_pouchr_arc', 'body_z6', 'a_flaps', 'a_gcap', 'a_gcap_barc', 's_gunner', 'c_gunner']);
