@@ -55,7 +55,10 @@ function toggle(id) {
     kit = kit.filter((x) => x !== id);
   } else {
     if (g.needs && !kit.includes(g.needs)) kit.push(g.needs);
-    kit.push(id, ...brings(g));
+    kit.push(id);
+    // what comes with a piece stays out when it would push off something already worn
+    const worn = tidy(kit);
+    kit.push(...brings(g).filter((b) => !worn.some((x) => clash(byId.get(b), byId.get(x)))));
   }
   set(tidy(kit));
   // pieces of other groups that had to come off
