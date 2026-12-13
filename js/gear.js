@@ -1,5 +1,6 @@
 // Written by the render script from its list.
 export const areas = [
+  { id: 'base', name: 'Base', view: { y: 0.5, z: 1, angle: 25 } },
   { id: 'helmet', name: 'Helmet', view: { y: 0.2, z: 2.2, angle: 25 } },
   { id: 'head', name: 'Headgear', view: { y: 0.2, z: 2.2, angle: 35 } },
   { id: 'shoulders', name: 'Shoulders', view: { y: 0.29, z: 1.75, angle: 25 } },
@@ -13,6 +14,8 @@ export const areas = [
 // only = helmets the piece fits, slot and off = pieces that cannot be worn together, needs = another piece it hangs on,
 // brings = comes with it, as = other picture when worn with these
 export const gear = [
+  { id: 'b_std', area: 'base', name: 'Standard', slot: 'base' },
+  { id: 'b_cmd', area: 'base', name: 'Commando', slot: 'base', pre: 'c', soon: true },
   { id: 'h_p2', area: 'helmet', name: 'Phase 2', slot: 'helmet', as: [{ with: ['a_fin'], use: 'h_p2_nofin' }] },
   { id: 'h_p1', area: 'helmet', name: 'Phase 1', slot: 'helmet', soon: true },
   { id: 'h_barc', area: 'helmet', name: 'BARC', slot: 'helmet', as: [{ with: ['a_fin'], use: 'h_barc_nofin' }] },

@@ -33,7 +33,7 @@ export function setupAsk() {
   const offer = () => f.offer.value;
   const rows = () => {
     const k = summary();
-    const out = [['Helmet', k.helmet]];
+    const out = k.base ? [['Base', k.base], ['Helmet', k.helmet]] : [['Helmet', k.helmet]];
     if (k.gear.length) out.push(['Gear', k.gear.join(', ')]);
     if (k.weapon) out.push(['Weapon', k.weapon]);
     out.push(['Pose', k.pose], ['Render', offer()]);

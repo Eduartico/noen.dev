@@ -99,6 +99,7 @@ export const boxes = {
 };
 // version of the pictures, so that a browser never mixes old and new ones
 export const ver = {
+  b_std: 'cf577a',
   body: '0cddb2',
   body_z6: 'f11fce',
   h_p2: 'eda92c',
