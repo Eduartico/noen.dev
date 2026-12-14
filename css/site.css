@@ -305,8 +305,8 @@ h2 { font-size: clamp(1.9rem, 4.2vw, 3.6rem); }
   .piece:hover:not([aria-pressed=true], :disabled) { background: #7c3521; }
 }
 
-/* short windows */
-@media (min-width: 60.01rem) and (max-height: 48rem) {
+/* short windows: with the base tab the full-size list needs about 57rem of height */
+@media (min-width: 60.01rem) and (max-height: 58rem) {
   .build-areas { margin-top: .75rem; }
   .build-areas button { grid-template-columns: 1.9rem 1fr; padding: .28rem 0; svg { width: 1.9rem; height: 1.9rem; } span { font-size: 1.1rem; } i { font-size: .8125rem; line-height: 1.15; } }
   .build-tools { padding-top: .5rem; .btn { min-height: 2.5rem; padding: .35rem .75rem; } }
