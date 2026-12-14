@@ -27,11 +27,31 @@ float far(vec2 at) {
   vec2 d = texture(depth, at).rg;
   return fine ? (d.r * 4080.0 + d.g * 15.9375) / 4095.0 : d.r;
 }
+// one depth pixel; empty pixels (white) come back as 2
+float one(ivec2 p, ivec2 n) {
+  vec2 d = texelFetch(depth, clamp(p, ivec2(0), n - 1), 0).rg;
+  return d.r > 0.999 ? 2.0 : fine ? (d.r * 4080.0 + d.g * 15.9375) / 4095.0 : d.r;
+}
+// depth blended between the four nearest pixels, so where two pieces cross the line is smooth when zoomed in;
+// empty pixels are left out, and across a step in depth (one surface over another) it keeps the nearest pixel
+float smooth_far(vec2 at) {
+  ivec2 n = textureSize(depth, 0);
+  vec2 t = at * vec2(n) - 0.5;
+  ivec2 i = ivec2(floor(t));
+  vec2 f = t - floor(t);
+  vec4 z = vec4(one(i, n), one(i + ivec2(1, 0), n), one(i + ivec2(0, 1), n), one(i + ivec2(1, 1), n));
+  vec4 w = vec4((1.0 - f.x) * (1.0 - f.y), f.x * (1.0 - f.y), (1.0 - f.x) * f.y, f.x * f.y) * step(z, vec4(1.5));
+  float s = dot(w, vec4(1.0));
+  vec4 zz = mix(vec4(-1.0), z, step(z, vec4(1.5)));
+  float lo = min(min(z.x, z.y), min(z.z, z.w)), hi = max(max(zz.x, zz.y), max(zz.z, zz.w));
+  if (s < 1e-4 || hi - lo > 0.02) return far(at);
+  return dot(w, z) / s;
+}
 void main() {
   vec4 c = texture(colour, uv);
   bool solid = c.a > 0.9;
   if (c.a < 0.02 || (pass == 0) != solid) discard;
-  float z = far(uv);
+  float z = solid ? smooth_far(uv) : far(uv);
   if (!solid) { // a soft edge reaches into the empty pixels next to it, which have no depth of their own
     vec2 px = 1.0 / vec2(textureSize(depth, 0));
     for (int i = 0; i < 9; i++) z = min(z, far(uv + px * vec2(i % 3 - 1, i / 3 - 1)));
