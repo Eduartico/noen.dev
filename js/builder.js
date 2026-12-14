@@ -12,22 +12,31 @@ const KEY = 'noen-kit';
 const listeners = [];
 export const onKit = (fn) => listeners.push(fn);
 
-const state = { kit: ['h_p2'], pose: 'rifle-down' };
-let area = areas[0].id;
+const state = { kit: ['h_p2', 'g_dc15s'], pose: 'rifle-down' };
+// the builder opens on the helmet with the standard base already on; the commando base is one tab back
+const FIRST = areas.find((a) => a.id === 'helmet')?.id || areas[0].id;
+let area = FIRST;
 const FRONT = 25;
 
 // two pieces that cannot be worn together
 const clash = (a, b) => a.id !== b.id && ((a.slot && a.slot === b.slot) || !!a.off?.includes(b.id) || !!b.off?.includes(a.id));
 
-// rules: one helmet, pieces that only fit some helmets, later pieces push out the ones they clash with
+// the body the kit is built on: pieces belong to one base; a weapon goes on another base once it has a picture there
+const STD = 'b_std';
+const baseOf = (kit) => kit.find((id) => byId.get(id)?.slot === 'base') || STD;
+const fits = (g, base) => g.slot === 'base' || (g.slot === 'weapon' ? base === STD || !!g.as?.some((v) => v.with.includes(base)) : (g.base || STD) === base);
+
+// rules: one base, one helmet, pieces that only fit some helmets, later pieces push out the ones they clash with
 function tidy(ids) {
   const known = ids.filter((id) => byId.has(id));
-  const helmet = known.findLast((id) => byId.get(id).slot === 'helmet') || 'h_p2';
-  const out = [helmet];
+  const base = known.findLast((id) => byId.get(id).slot === 'base') || STD;
+  const helmet = known.findLast((id) => byId.get(id).slot === 'helmet' && fits(byId.get(id), base)) || ready.find((g) => g.slot === 'helmet' && fits(g, base)).id;
+  const out = byId.has(base) ? [base, helmet] : [helmet];
+  const fixed = out.length;
   for (const id of known) {
     const g = byId.get(id);
-    if (g.slot === 'helmet' || out.includes(id) || (g.only && !g.only.includes(helmet))) continue;
-    for (let i = out.length - 1; i > 0; i--) if (clash(g, byId.get(out[i]))) out.splice(i, 1);
+    if (g.slot === 'base' || g.slot === 'helmet' || out.includes(id) || !fits(g, base) || (g.only && !g.only.includes(helmet))) continue;
+    for (let i = out.length - 1; i >= fixed; i--) if (clash(g, byId.get(out[i]))) out.splice(i, 1);
     if (!clash(g, byId.get(helmet))) out.push(id);
   }
   return out.filter((id) => !byId.get(id).needs || out.includes(byId.get(id).needs));
@@ -37,9 +46,12 @@ const brings = (g) => (g.brings || []).filter((id) => byId.has(id));
 
 // the pictures for a kit: some pieces look different next to others
 function pictures(kit) {
-  const out = [kit.map((id) => byId.get(id).body).find(Boolean) || 'body'];
+  const pre = byId.get(baseOf(kit))?.pre;
+  const body = kit.map((id) => byId.get(id).body).find(Boolean) || 'body';
+  const out = [pre ? (ver[pre + body] ? pre + body : pre + 'body') : body];
   for (const id of kit) {
     const g = byId.get(id);
+    if (g.slot === 'base') continue;
     const v = g.as?.find((x) => x.with.every((w) => kit.includes(w)));
     out.push(v ? v.use : id);
   }
@@ -51,11 +63,16 @@ function toggle(id) {
   const was = [...state.kit];
   let kit = [...state.kit];
   if (kit.includes(id)) {
-    if (g.slot === 'helmet') return;
+    if (g.slot === 'helmet' || g.slot === 'base') return;
     kit = kit.filter((x) => x !== id);
   } else {
     if (g.needs && !kit.includes(g.needs)) kit.push(g.needs);
     kit.push(id);
+    // a base swaps the other base's starting gun for its own (DC-15S and DC-17M); any other gun stays as picked
+    if (g.slot === 'base') {
+      const from = (byId.get(baseOf(was))?.starts || []).filter((x) => kit.includes(x));
+      if (from.length) kit = kit.filter((x) => !from.includes(x)).concat((g.starts || []).filter((x) => byId.has(x) && !kit.includes(x)));
+    }
     // what comes with a piece stays out when it would push off something already worn
     const worn = tidy(kit);
     kit.push(...brings(g).filter((b) => !worn.some((x) => clash(byId.get(b), byId.get(x)))));
@@ -66,7 +83,8 @@ function toggle(id) {
   if (off.length) say(`${new Intl.ListFormat('en').format(off)} taken off`, 'Undo', () => set(was));
 }
 
-const code = () => [...state.kit.map((id) => id), state.pose].join('.');
+// the standard base is left out of the code, so links from before the bases still read the same
+const code = () => [...state.kit.filter((id) => id !== STD), state.pose].join('.');
 export const link = () => `${location.origin}${location.pathname}#kit=${code()}`;
 
 function parse(text) {
@@ -131,7 +149,7 @@ export function setupBuilder() {
   $('.poses').addEventListener('change', (e) => { if (e.target.name === 'pose') { state.pose = e.target.value; changed(); } });
 
   $('#build-random').addEventListener('click', shuffle);
-  $('#build-reset').addEventListener('click', () => { set(['h_p2']); openArea('helmet', true); });
+  $('#build-reset').addEventListener('click', () => { const b = baseOf(state.kit); set(tidy([b, ...(byId.get(b)?.starts || [])])); openArea(FIRST, true); });
   $('#build-full').addEventListener('click', () => look({ z: 1, y: 0.5, angle: FRONT }));
 
   const start = location.hash.startsWith('#kit=') ? location.hash.slice(5) : stored();
@@ -140,6 +158,7 @@ export function setupBuilder() {
     state.kit = s.kit;
     state.pose = s.pose || state.pose;
   }
+  state.kit = tidy(state.kit);
   document.querySelector(`[name=pose][value="${state.pose}"]`).checked = true;
   openArea(area, false);
   if (location.hash.startsWith('#kit=')) $('#build').scrollIntoView({ behavior: 'instant' });
@@ -178,7 +197,8 @@ function options() {
   const box = $('#build-options');
   box.setAttribute('aria-labelledby', `area-${area}`);
   const helmet = state.kit.find((id) => byId.get(id).slot === 'helmet');
-  const list = gear.filter((g) => g.area === area && (!g.only || g.only.includes(helmet)));
+  const base = baseOf(state.kit);
+  const list = gear.filter((g) => g.area === area && fits(g, base) && (!g.only || g.only.includes(helmet)));
   box.replaceChildren(...list.map((g) => {
     const b = document.createElement('button');
     b.type = 'button';
@@ -225,14 +245,15 @@ function changed() {
 
 function shuffle() {
   const take = (list) => list[Math.floor(Math.random() * list.length)];
-  const helmet = take(ready.filter((g) => g.slot === 'helmet')).id;
-  const kit = [helmet, ...brings(byId.get(helmet))];
-  const guns = ready.filter((g) => g.slot === 'weapon');
+  const base = baseOf(state.kit);
+  const helmet = take(ready.filter((g) => g.slot === 'helmet' && fits(g, base))).id;
+  const kit = [...(byId.has(base) ? [base] : []), helmet, ...brings(byId.get(helmet))];
+  const guns = ready.filter((g) => g.slot === 'weapon' && fits(g, base));
   if (guns.length) kit.push(take(guns).id);
   const free = (g) => !kit.some((id) => clash(g, byId.get(id)));
   for (const a of areas) {
-    if (a.id === 'helmet' || a.id === 'weapon') continue;
-    const list = ready.filter((g) => g.area === a.id && (!g.only || g.only.includes(helmet)) && free(g) && (!g.needs || free(byId.get(g.needs))));
+    if (a.id === 'base' || a.id === 'helmet' || a.id === 'weapon') continue;
+    const list = ready.filter((g) => g.area === a.id && fits(g, base) && (!g.only || g.only.includes(helmet)) && free(g) && (!g.needs || free(byId.get(g.needs))));
     if (list.length && Math.random() < 0.62) {
       const g = take(list);
       if (g.needs) kit.push(g.needs);
@@ -255,8 +276,9 @@ function fire() {
 
 export function summary() {
   return {
+    base: byId.get(baseOf(state.kit))?.name,
     helmet: byId.get(state.kit.find((id) => byId.get(id).slot === 'helmet')).name,
-    gear: state.kit.filter((id) => !['helmet', 'weapon'].includes(byId.get(id).slot)).map((id) => byId.get(id).name),
+    gear: state.kit.filter((id) => !['base', 'helmet', 'weapon'].includes(byId.get(id).slot)).map((id) => byId.get(id).name),
     weapon: byId.get(state.kit.find((id) => byId.get(id).slot === 'weapon'))?.name,
     pose: poses.find((p) => p.id === state.pose)?.name || 'Your own, described below',
   };
