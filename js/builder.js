@@ -12,7 +12,7 @@ const KEY = 'noen-kit';
 const listeners = [];
 export const onKit = (fn) => listeners.push(fn);
 
-const state = { kit: ['h_p2'], pose: 'rifle-down' };
+const state = { kit: ['h_p2', 'g_dc15s'], pose: 'rifle-down' };
 // the builder opens on the helmet with the standard base already on; the commando base is one tab back
 const FIRST = areas.find((a) => a.id === 'helmet')?.id || areas[0].id;
 let area = FIRST;
@@ -68,8 +68,11 @@ function toggle(id) {
   } else {
     if (g.needs && !kit.includes(g.needs)) kit.push(g.needs);
     kit.push(id);
-    // a base comes with its own starting pieces (the commando's DC-17M)
-    if (g.slot === 'base') kit.push(...(g.starts || []).filter((x) => byId.has(x) && !kit.includes(x)));
+    // a base swaps the other base's starting gun for its own (DC-15S and DC-17M); any other gun stays as picked
+    if (g.slot === 'base') {
+      const from = (byId.get(baseOf(was))?.starts || []).filter((x) => kit.includes(x));
+      if (from.length) kit = kit.filter((x) => !from.includes(x)).concat((g.starts || []).filter((x) => byId.has(x) && !kit.includes(x)));
+    }
     // what comes with a piece stays out when it would push off something already worn
     const worn = tidy(kit);
     kit.push(...brings(g).filter((b) => !worn.some((x) => clash(byId.get(b), byId.get(x)))));

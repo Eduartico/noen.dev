@@ -14,7 +14,7 @@ export const areas = [
 // only = helmets the piece fits, slot and off = pieces that cannot be worn together, needs = another piece it hangs on,
 // brings = comes with it, as = other picture when worn with these
 export const gear = [
-  { id: 'b_std', area: 'base', name: 'Standard', slot: 'base' },
+  { id: 'b_std', area: 'base', name: 'Standard', slot: 'base', starts: ['g_dc15s'] },
   { id: 'b_cmd', area: 'base', name: 'Commando', slot: 'base', pre: 'c', starts: ['g_dc17m'] },
   { id: 'h_p2', area: 'helmet', name: 'Phase 2', slot: 'helmet', as: [{ with: ['a_fin'], use: 'h_p2_nofin' }] },
   { id: 'h_p1', area: 'helmet', name: 'Phase 1', slot: 'helmet', as: [{ with: ['a_ppilot'], use: 'h_p1_nofin' }, { with: ['a_bacara'], use: 'h_p1_nofin' }] },
