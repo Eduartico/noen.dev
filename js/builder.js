@@ -13,7 +13,9 @@ const listeners = [];
 export const onKit = (fn) => listeners.push(fn);
 
 const state = { kit: ['h_p2'], pose: 'rifle-down' };
-let area = areas[0].id;
+// the builder opens on the helmet with the standard base already on; the commando base is one tab back
+const FIRST = areas.find((a) => a.id === 'helmet')?.id || areas[0].id;
+let area = FIRST;
 const FRONT = 25;
 
 // two pieces that cannot be worn together
@@ -144,7 +146,7 @@ export function setupBuilder() {
   $('.poses').addEventListener('change', (e) => { if (e.target.name === 'pose') { state.pose = e.target.value; changed(); } });
 
   $('#build-random').addEventListener('click', shuffle);
-  $('#build-reset').addEventListener('click', () => { const b = baseOf(state.kit); set(tidy([b, ...(byId.get(b)?.starts || [])])); openArea(areas[0].id, true); });
+  $('#build-reset').addEventListener('click', () => { const b = baseOf(state.kit); set(tidy([b, ...(byId.get(b)?.starts || [])])); openArea(FIRST, true); });
   $('#build-full').addEventListener('click', () => look({ z: 1, y: 0.5, angle: FRONT }));
 
   const start = location.hash.startsWith('#kit=') ? location.hash.slice(5) : stored();
