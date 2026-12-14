@@ -66,6 +66,8 @@ function toggle(id) {
   } else {
     if (g.needs && !kit.includes(g.needs)) kit.push(g.needs);
     kit.push(id);
+    // a base comes with its own starting pieces (the commando's DC-17M)
+    if (g.slot === 'base') kit.push(...(g.starts || []).filter((x) => byId.has(x) && !kit.includes(x)));
     // what comes with a piece stays out when it would push off something already worn
     const worn = tidy(kit);
     kit.push(...brings(g).filter((b) => !worn.some((x) => clash(byId.get(b), byId.get(x)))));
@@ -142,7 +144,7 @@ export function setupBuilder() {
   $('.poses').addEventListener('change', (e) => { if (e.target.name === 'pose') { state.pose = e.target.value; changed(); } });
 
   $('#build-random').addEventListener('click', shuffle);
-  $('#build-reset').addEventListener('click', () => { set(tidy([baseOf(state.kit)])); openArea(areas[0].id, true); });
+  $('#build-reset').addEventListener('click', () => { const b = baseOf(state.kit); set(tidy([b, ...(byId.get(b)?.starts || [])])); openArea(areas[0].id, true); });
   $('#build-full').addEventListener('click', () => look({ z: 1, y: 0.5, angle: FRONT }));
 
   const start = location.hash.startsWith('#kit=') ? location.hash.slice(5) : stored();
