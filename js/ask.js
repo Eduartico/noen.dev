@@ -121,7 +121,7 @@ export function setupAsk() {
     lines.push(`His kit: ${link()}`);
     if (f.brief.value) lines.push('', f.brief.value);
     if (f.refs.value) lines.push('', 'References:', f.refs.value);
-    lines.push('', 'Start now. I understand I lose the right to cancel once the final files are delivered.');
+    if (f.consent.checked) lines.push('', 'Start now. I understand I lose the right to cancel once the final files are delivered.');
     return lines.join('\n');
   };
 

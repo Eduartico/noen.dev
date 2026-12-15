@@ -297,7 +297,8 @@ export class Stage {
   size() {
     const r = this.root.getBoundingClientRect();
     if (!r.width) return;
-    const d = Math.min(devicePixelRatio || 1, this.lite ? 1 : 2);
+    // phones draw at full screen sharpness: their canvas is small, and Safari reports 2 cores on every iPhone, which made them lite
+    const d = Math.min(devicePixelRatio || 1, this.narrow.matches ? 3 : this.lite ? 1 : 2);
     this.w = r.width; this.h = r.height; this.d = d;
     this.floor = this.narrow.matches ? this.pickTop() - 34 : r.height * 0.925;
     this.size1 = this.narrow.matches ? Math.min(this.floor * 0.8, r.width * 1.5) : r.height * 0.8;
