@@ -107,7 +107,9 @@ export const boxes = {
   a_gcap_p1: [350, 149, 200, 140],
   a_bacara_p1: [332, 150, 236, 198],
   a_ppilot: [350, 140, 200, 104],
+  x_hood: [326, 141, 248, 224],
   c_tubes_p1: [334, 219, 232, 190],
+  x_cloak: [275, 322, 350, 567],
   s_paul1: [283, 309, 333, 122],
   s_ant1: [260, 243, 379, 117],
   a_sun_p1p: [355, 134, 190, 148],
@@ -120,6 +122,12 @@ export const boxes = {
   a_fin_gcapb: [365, 132, 170, 45],
   a_range_eng: [369, 122, 162, 132],
   a_ant_eng: [370, 138, 160, 149],
+  x_hood_p1: [327, 146, 246, 219],
+  x_hood_barc: [310, 134, 280, 245],
+  x_hood_arf: [296, 107, 308, 277],
+  x_hood_pilot: [312, 126, 276, 250],
+  x_hood_para: [321, 153, 258, 214],
+  x_hood_eng: [321, 145, 258, 222],
   cbody: [188, 284, 524, 979],
   cbody_z6: [188, 284, 524, 979],
   h_cmd: [355, 151, 190, 202],
@@ -165,6 +173,8 @@ export const boxes = {
   cg_fire: [102, 545, 696, 733],
   cg_rps6: [170, 22, 560, 1032],
   cg_z6: [102, 648, 696, 630],
+  k_hood: [325, 145, 250, 209],
+  k_cloak: [259, 304, 382, 597],
 };
 // version of the pictures, so that a browser never mixes old and new ones
 export const ver = {
@@ -276,7 +286,9 @@ export const ver = {
   a_gcap_p1: '0f5034',
   a_bacara_p1: '150cfe',
   a_ppilot: '5c3737',
+  x_hood: '955a63',
   c_tubes_p1: 'd37fe8',
+  x_cloak: 'aaffb7',
   s_paul1: 'f1c338',
   s_ant1: 'e7ab62',
   a_sun_p1p: 'f53804',
@@ -289,6 +301,12 @@ export const ver = {
   a_fin_gcapb: 'e44991',
   a_range_eng: '7d80fc',
   a_ant_eng: 'ce7eeb',
+  x_hood_p1: 'd70b8b',
+  x_hood_barc: 'e114f9',
+  x_hood_arf: 'abd580',
+  x_hood_pilot: '43ea7d',
+  x_hood_para: '428bb3',
+  x_hood_eng: 'cbdb23',
   cbody: '830c60',
   cbody_z6: 'ecc8a1',
   h_cmd: 'a78f75',
@@ -334,8 +352,10 @@ export const ver = {
   cg_fire: '02f5ed',
   cg_rps6: '8b6bec',
   cg_z6: '5a4bc0',
+  k_hood: '6a3042',
+  k_cloak: 'b702b6',
 };
 // higher = worn over pieces that lie almost on the same surface
 export const layers = { s_paul: 2, s_arc: 2, c_strap: 3, c_band: 1, c_band_arc: 1, c_ranger: 1, c_pouchr: 1, c_pouch: 1, c_pouch_arc: 1, c_pouchr_arc: 1, w_kamahol: 1, w_hol: 1, w_arcgear: 1, w_leg: 1, s_paul1: 2 };
 // pieces with 12 bit depth
-export const fine = new Set(['body', 'h_p2', 'h_p1', 'h_barc', 'h_arf', 'h_pilot', 'h_para', 'h_eng', 'a_range', 'a_ant', 'a_sun', 'a_macro', 'a_bacara', 'a_pad', 'a_torch', 'a_lampl', 'a_lampr', 'a_fin', 'a_range_barc', 'a_bacara_barc', 's_paul', 's_arc', 's_clip', 's_aerial', 'b_pack', 'b_arc', 'b_jet', 'b_inc', 'b_snow', 'b_coms', 'w_kama', 'w_kamahol', 'w_hol', 'w_arcgear', 'w_leg', 'r_arc', 'l_arc', 'l_feet', 'w_knife', 'g_dc15s', 'g_dc15a', 'g_dc15le', 'g_dc15x', 'g_dc17', 'g_dc17m', 'g_dc19', 'g_westar', 'g_dp23', 'g_fire', 'g_rps6', 'g_z6', 'c_arc', 'c_strap', 'c_band', 'c_ranger', 'c_pouch', 'h_p2_nofin', 'h_barc_nofin', 'a_fin_barc', 'a_fin_shell', 'a_fin_shellb', 'c_tubes', 'a_range_arf', 'a_range_para', 'a_ant_para', 'a_ant_barc', 'a_sun_para', 'a_sun_barc', 'a_macro_para', 'a_macro_barc', 'a_bacara_para', 'a_pad_para', 'a_pad_barc', 'a_torch_arf', 'a_torch_para', 'a_torch_barc', 'a_lampl_arf', 'a_lampl_para', 'a_lampl_barc', 'a_lampr_arf', 'a_lampr_para', 'a_lampr_barc', 'a_fin_shellp', 'a_fin_para', 'c_band_arc', 'c_pouchr', 'c_pouch_arc', 'c_pouchr_arc', 'body_z6', 'a_flaps', 'a_gcap', 'a_gcap_barc', 's_gunner', 'c_gunner', 'cbody', 'h_cmd', 'k_pack', 'k_fixer', 'k_scorch', 'k_belt', 'k_binod', 'k_binou', 'k_coml', 'k_comr', 'k_knife', 'k_legp', 'k_legps', 'k_sniper', 'k_fin', 'k_rank', 'k_range', 'k_hol', 'k_sun', 'k_straps', 'k_scout', 'k_vvisor', 'k_kama', 'k_vbelt', 'k_band', 'k_vrange', 'k_vranged', 'k_ammo', 'k_sash', 'k_kgcap', 'k_klamp', 'k_ksnow', 'cg_dc15s', 'cg_dc15a', 'cg_dc15le', 'cg_dc15x', 'cg_dc17', 'cg_dc17m', 'cg_dc19', 'cg_westar', 'cg_dp23', 'cg_fire', 'cg_rps6', 'cbody_z6', 'cg_z6', 'h_p1_nofin', 'a_range_p1', 'a_ant_p1', 'a_sun_p1', 'a_macro_p1', 'a_pad_p1', 'a_torch_p1', 'a_lampl_p1', 'a_lampr_p1', 'a_gcap_p1', 'a_bacara_p1', 'a_ppilot', 'c_tubes_p1', 's_paul1', 's_ant1', 'a_fin_gcap', 'a_fin_gcapb', 'a_range_eng', 'a_ant_eng', 'a_sun_p1p', 'a_macro_p1p', 'a_pad_p1p', 'a_ant_p1p', 'a_torch_p1p', 'a_bacara_p1p']);
+export const fine = new Set(['body', 'h_p2', 'h_p1', 'h_barc', 'h_arf', 'h_pilot', 'h_para', 'h_eng', 'a_range', 'a_ant', 'a_sun', 'a_macro', 'a_bacara', 'a_pad', 'a_torch', 'a_lampl', 'a_lampr', 'a_fin', 'a_range_barc', 'a_bacara_barc', 's_paul', 's_arc', 's_clip', 's_aerial', 'b_pack', 'b_arc', 'b_jet', 'b_inc', 'b_snow', 'b_coms', 'w_kama', 'w_kamahol', 'w_hol', 'w_arcgear', 'w_leg', 'r_arc', 'l_arc', 'l_feet', 'w_knife', 'g_dc15s', 'g_dc15a', 'g_dc15le', 'g_dc15x', 'g_dc17', 'g_dc17m', 'g_dc19', 'g_westar', 'g_dp23', 'g_fire', 'g_rps6', 'g_z6', 'c_arc', 'c_strap', 'c_band', 'c_ranger', 'c_pouch', 'h_p2_nofin', 'h_barc_nofin', 'a_fin_barc', 'a_fin_shell', 'a_fin_shellb', 'c_tubes', 'a_range_arf', 'a_range_para', 'a_ant_para', 'a_ant_barc', 'a_sun_para', 'a_sun_barc', 'a_macro_para', 'a_macro_barc', 'a_bacara_para', 'a_pad_para', 'a_pad_barc', 'a_torch_arf', 'a_torch_para', 'a_torch_barc', 'a_lampl_arf', 'a_lampl_para', 'a_lampl_barc', 'a_lampr_arf', 'a_lampr_para', 'a_lampr_barc', 'a_fin_shellp', 'a_fin_para', 'c_band_arc', 'c_pouchr', 'c_pouch_arc', 'c_pouchr_arc', 'body_z6', 'a_flaps', 'a_gcap', 'a_gcap_barc', 's_gunner', 'c_gunner', 'cbody', 'h_cmd', 'k_pack', 'k_fixer', 'k_scorch', 'k_belt', 'k_binod', 'k_binou', 'k_coml', 'k_comr', 'k_knife', 'k_legp', 'k_legps', 'k_sniper', 'k_fin', 'k_rank', 'k_range', 'k_hol', 'k_sun', 'k_straps', 'k_scout', 'k_vvisor', 'k_kama', 'k_vbelt', 'k_band', 'k_vrange', 'k_vranged', 'k_ammo', 'k_sash', 'k_kgcap', 'k_klamp', 'k_ksnow', 'cg_dc15s', 'cg_dc15a', 'cg_dc15le', 'cg_dc15x', 'cg_dc17', 'cg_dc17m', 'cg_dc19', 'cg_westar', 'cg_dp23', 'cg_fire', 'cg_rps6', 'cbody_z6', 'cg_z6', 'h_p1_nofin', 'a_range_p1', 'a_ant_p1', 'a_sun_p1', 'a_macro_p1', 'a_pad_p1', 'a_torch_p1', 'a_lampl_p1', 'a_lampr_p1', 'a_gcap_p1', 'a_bacara_p1', 'a_ppilot', 'c_tubes_p1', 's_paul1', 's_ant1', 'a_fin_gcap', 'a_fin_gcapb', 'a_range_eng', 'a_ant_eng', 'a_sun_p1p', 'a_macro_p1p', 'a_pad_p1p', 'a_ant_p1p', 'a_torch_p1p', 'a_bacara_p1p', 'x_hood', 'x_hood_p1', 'x_hood_barc', 'x_hood_arf', 'x_hood_pilot', 'x_hood_para', 'x_hood_eng', 'k_hood', 'k_cloak', 'x_cloak']);
