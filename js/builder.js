@@ -18,8 +18,8 @@ const FIRST = areas.find((a) => a.id === 'helmet')?.id || areas[0].id;
 let area = FIRST;
 const FRONT = 25;
 
-// two pieces that cannot be worn together
-const clash = (a, b) => a.id !== b.id && ((a.slot && a.slot === b.slot) || !!a.off?.includes(b.id) || !!b.off?.includes(a.id));
+// two pieces that cannot be worn together (offOn: only on that helmet)
+const clash = (a, b, h) => a.id !== b.id && ((a.slot && a.slot === b.slot) || !!a.off?.includes(b.id) || !!b.off?.includes(a.id) || !!a.offOn?.[h]?.includes(b.id) || !!b.offOn?.[h]?.includes(a.id));
 
 // the body the kit is built on: pieces belong to one base; a weapon goes on another base once it has a picture there
 const STD = 'b_std';
@@ -36,8 +36,8 @@ function tidy(ids) {
   for (const id of known) {
     const g = byId.get(id);
     if (g.slot === 'base' || g.slot === 'helmet' || out.includes(id) || !fits(g, base) || (g.only && !g.only.includes(helmet))) continue;
-    for (let i = out.length - 1; i >= fixed; i--) if (clash(g, byId.get(out[i]))) out.splice(i, 1);
-    if (!clash(g, byId.get(helmet))) out.push(id);
+    for (let i = out.length - 1; i >= fixed; i--) if (clash(g, byId.get(out[i]), helmet)) out.splice(i, 1);
+    if (!clash(g, byId.get(helmet), helmet)) out.push(id);
   }
   return out.filter((id) => !byId.get(id).needs || out.includes(byId.get(id).needs));
 }
@@ -75,7 +75,8 @@ function toggle(id) {
     }
     // what comes with a piece stays out when it would push off something already worn
     const worn = tidy(kit);
-    kit.push(...brings(g).filter((b) => !worn.some((x) => clash(byId.get(b), byId.get(x)))));
+    const hw = worn.find((x) => byId.get(x).slot === 'helmet');
+    kit.push(...brings(g).filter((b) => !worn.some((x) => clash(byId.get(b), byId.get(x), hw))));
   }
   set(tidy(kit));
   // pieces of other groups that had to come off
@@ -250,7 +251,7 @@ function shuffle() {
   const kit = [...(byId.has(base) ? [base] : []), helmet, ...brings(byId.get(helmet))];
   const guns = ready.filter((g) => g.slot === 'weapon' && fits(g, base));
   if (guns.length) kit.push(take(guns).id);
-  const free = (g) => !kit.some((id) => clash(g, byId.get(id)));
+  const free = (g) => !kit.some((id) => clash(g, byId.get(id), helmet));
   for (const a of areas) {
     if (a.id === 'base' || a.id === 'helmet' || a.id === 'weapon') continue;
     const list = ready.filter((g) => g.area === a.id && fits(g, base) && (!g.only || g.only.includes(helmet)) && free(g) && (!g.needs || free(byId.get(g.needs))));
