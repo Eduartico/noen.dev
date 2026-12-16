@@ -125,6 +125,7 @@ export class Kit {
     this.tex = new Map();
     this.busy = new Map();
     this.calm = matchMedia('(prefers-reduced-motion: reduce)');
+    this.narrow = matchMedia('(max-width: 60rem)');
     this.raf = 0;
     if (this.gl) this.setup();
     new ResizeObserver(() => this.size()).observe(root);
@@ -234,7 +235,8 @@ export class Kit {
   size() {
     const r = this.root.getBoundingClientRect();
     if (!r.width) return;
-    const d = Math.min(devicePixelRatio || 1, 2);
+    // phones draw at full screen sharpness, like the landing stage: their canvas is small
+    const d = Math.min(devicePixelRatio || 1, this.narrow.matches ? 3 : 2);
     this.canvas.width = Math.round(r.width * d);
     this.canvas.height = Math.round(r.height * d);
     this.wake();
