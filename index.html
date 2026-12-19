@@ -57,6 +57,11 @@
 <link rel="modulepreload" href="js/kit-data.js">
 <link rel="modulepreload" href="js/poses.js">
 <script type="module" src="js/main.js"></script>
+<link rel="stylesheet" href="css/garage.css">
+<script type="module">
+import { setupGarage } from './js/garage-video.js?v=46';
+setupGarage();
+</script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
@@ -150,6 +155,26 @@
       <button class="build-full" type="button" id="build-full" hidden>Show all of him</button>
       <div class="build-options" id="build-options" role="tabpanel"></div>
     </div>
+  </section>
+
+  <section class="garage" id="vehicles" aria-labelledby="garage-title" aria-roledescription="carousel">
+    <div class="garage-view" id="garage-view" tabindex="0" role="group" aria-label="Vehicle picture">
+    </div>
+    <div class="garage-head"><h2 id="garage-title">Vehicles for your scene</h2></div>
+    <div class="garage-bar">
+      <div>
+        <p class="garage-name"><b id="garage-name">AT-TE</b><span id="garage-note" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4v5.5H4M4 4l5.5 5.5M14.5 20v-5.5H20M20 20l-5.5-5.5"/></svg>Scaled down to fit the hangar</span></p>
+        <div class="garage-paints" id="garage-paints" role="group" aria-label="Paint"></div>
+        <div class="garage-paints" id="garage-addons" role="group" aria-label="Add-on" hidden></div>
+      </div>
+      <div class="garage-nav">
+        <button type="button" id="garage-prev" aria-label="Previous vehicle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+        <span id="garage-count"></span>
+        <button type="button" id="garage-next" aria-label="Next vehicle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="garage-strip" id="garage-strip" role="group" aria-label="Vehicles"></div>
+    <p class="vh" id="garage-status" role="status" aria-live="polite"></p>
   </section>
 
   <section class="poses" aria-labelledby="poses-title">
